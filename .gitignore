@@ -2,9 +2,7 @@
 node_modules/
 dist/
 build/
-.env
-.env.local
-.env.*.local
+# .env (Dihapus agar ikut ter-push)
 
 # Editor / OS
 .vscode/
