@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default Dark Mode Variables */
+  --primary: #7C3AED;
+  --secondary: #84CC16;
+  --background: #0D0D0E;
+  --surface: #161618;
+  --border: rgba(255, 255, 255, 0.08);
+  --content: #FFFFFF;
+  --muted: #a1a1aa;
+}
+
+/* Light Mode Overrides */
+.light {
+  --primary: #7C3AED;
+  --secondary: #65a30d;
+  --background: #F0F2F5;
+  /* Softer light mode background */
+  --surface: #FBFCFD;
+  /* Off-white surface to reduce glare */
+  --border: rgba(30, 41, 59, 0.04);
+  --content: #334155;
+  /* Softer dark text */
+  --muted: #64748B;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--background);
+    color: var(--content);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .friendly-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 640px) {
+    .friendly-card {
+      border-radius: 1.25rem;
+      padding: 1rem !important;
+      /* Slightly more compact on mobile */
+    }
+  }
+
+  .friendly-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Dark mode specific shadows */
+  .dark .friendly-card,
+  :not(.light) .friendly-card {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
+  }
+
+  .dark .friendly-card:hover,
+  :not(.light) .friendly-card:hover {
+    box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #6D28D9);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 1.25rem;
+    font-weight: 700;
+    box-shadow: 0 4px 15px -1px rgba(124, 58, 237, 0.4);
+    transition: all 0.2s;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.96);
+  }
+
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+  }
+
+  .light .glass-pill {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+}
+
+@layer utilities {
+  .text-glow-purple {
+    text-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+  }
+
+  .bg-mesh {
+    background-image:
+      radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(132, 204, 22, 0.05) 0px, transparent 50%);
+  }
+
+  /* Light mode mesh */
+  .light .bg-mesh {
+    background-image:
+      radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.02) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(132, 204, 22, 0.02) 0px, transparent 50%);
+    background-color: var(--background);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+
+  .light .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Sonner Toast Custom Animation Override */
+[data-sonner-toast][data-removed="true"] {
+  opacity: 0 !important;
+  transition: opacity 0.5s ease-out !important;
+}
